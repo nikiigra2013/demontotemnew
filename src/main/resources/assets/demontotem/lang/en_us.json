@@ -1,0 +1,11 @@
+{
+  "item.demontotem.demon_totem": "Demon Totem",
+  "key.demontotem.leap": "Demon Leap",
+  "key.category.demontotem.main": "Demon Totem",
+  "enchantment.demontotem.hell": "Hell's Enchantment",
+  "tooltip.demontotem.damage": "+2 damage",
+  "tooltip.demontotem.jump": "-15% jump height",
+  "tooltip.demontotem.speed": "-2% movement speed",
+  "tooltip.demontotem.leap": "Z: Demon Leap (high jump)",
+  "tooltip.demontotem.undying": "Saves you from death and gives 5 golden hearts (consumed)"
+}

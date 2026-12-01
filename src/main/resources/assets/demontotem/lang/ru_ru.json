@@ -1,0 +1,11 @@
+{
+  "item.demontotem.demon_totem": "Тотем демона",
+  "key.demontotem.leap": "Рывок демона",
+  "key.category.demontotem.main": "Тотем демона",
+  "enchantment.demontotem.hell": "Зачарование ада",
+  "tooltip.demontotem.damage": "+2 к урону",
+  "tooltip.demontotem.jump": "-15% к прыжку",
+  "tooltip.demontotem.speed": "-2% к скорости",
+  "tooltip.demontotem.leap": "Z: рывок демона (высокий прыжок)",
+  "tooltip.demontotem.undying": "Спасает от смерти и даёт 5 золотых сердец (расходуется)"
+}
