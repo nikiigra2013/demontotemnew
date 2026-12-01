@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.LoreComponent;
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
@@ -25,9 +27,13 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 import net.minecraft.util.math.Vec3d;
+
+import java.util.List;
 
 public class DemonTotemMod implements ModInitializer {
     public static final String MOD_ID = "demontotem";
@@ -57,7 +63,16 @@ public class DemonTotemMod implements ModInitializer {
         RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id);
         DEMON_TOTEM = Registry.register(
                 Registries.ITEM, key,
-                new Item(new Item.Settings().registryKey(key).maxCount(1).rarity(Rarity.EPIC)));
+                new Item(new Item.Settings()
+                        .registryKey(key)
+                        .maxCount(1)
+                        .rarity(Rarity.EPIC)
+                        .component(DataComponentTypes.LORE, new LoreComponent(List.of(
+                                line("tooltip.demontotem.damage", Formatting.BLUE),
+                                line("tooltip.demontotem.jump", Formatting.RED),
+                                line("tooltip.demontotem.speed", Formatting.RED),
+                                line("tooltip.demontotem.leap", Formatting.GOLD),
+                                line("tooltip.demontotem.undying", Formatting.YELLOW))))));
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> entries.add(DEMON_TOTEM));
 
@@ -115,6 +130,11 @@ public class DemonTotemMod implements ModInitializer {
             }
             return false; // смерть отменена
         });
+    }
+
+    /** Строка описания: без курсива, с цветом. */
+    private static Text line(String key, Formatting color) {
+        return Text.translatable(key).formatted(color).styled(style -> style.withItalic(false));
     }
 
     private static ItemStack holdingTotem(ServerPlayerEntity player) {

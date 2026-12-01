@@ -4,11 +4,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.item.v1.ItemTooltipCallback;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 
 public class DemonTotemClient implements ClientModInitializer {
@@ -28,16 +25,6 @@ public class DemonTotemClient implements ClientModInitializer {
                     ClientPlayNetworking.send(new LeapPayload());
                 }
             }
-        });
-
-        // Описание предмета
-        ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
-            if (!stack.isOf(DemonTotemMod.DEMON_TOTEM)) return;
-            lines.add(Text.translatable("tooltip.demontotem.damage").formatted(Formatting.BLUE));
-            lines.add(Text.translatable("tooltip.demontotem.jump").formatted(Formatting.RED));
-            lines.add(Text.translatable("tooltip.demontotem.speed").formatted(Formatting.RED));
-            lines.add(Text.translatable("tooltip.demontotem.leap").formatted(Formatting.GOLD));
-            lines.add(Text.translatable("tooltip.demontotem.undying").formatted(Formatting.YELLOW));
         });
     }
 }
